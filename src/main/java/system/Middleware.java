@@ -16,15 +16,14 @@ import discord4j.core.object.entity.Member;
 import discord4j.core.object.entity.Message;
 import discord4j.core.object.entity.Role;
 import discord4j.core.object.entity.User;
+import discord4j.core.object.entity.channel.AudioChannel;
 import discord4j.core.object.entity.channel.Channel;
 import discord4j.core.object.entity.channel.GuildChannel;
 import discord4j.core.object.entity.channel.GuildMessageChannel;
 import discord4j.core.object.entity.channel.MessageChannel;
 import discord4j.core.object.entity.channel.PrivateChannel;
-import discord4j.core.object.entity.channel.VoiceChannel;
 import discord4j.core.object.entity.channel.Channel.Type;
 import discord4j.core.object.presence.Presence;
-import discord4j.core.spec.VoiceChannelJoinSpec;
 import discord4j.rest.http.client.ClientException;
 import discord4j.voice.AudioProvider;
 import logging.QuickLogger;
@@ -325,7 +324,7 @@ public abstract class Middleware {
 	 * 
 	 * @return The voice channel, the author is currently connected to
 	 */
-	protected final VoiceChannel getAuthorVoiceChannel() {
+	protected final AudioChannel getAuthorVoiceChannel() {
 		return this.getAuthorVoiceState().getChannel().block();
 	}
 
@@ -335,7 +334,7 @@ public abstract class Middleware {
 	 * 
 	 * @return The voice channel, the bot is currently connected to
 	 */
-	protected final VoiceChannel getMyVoiceChannel() {
+	protected final AudioChannel getMyVoiceChannel() {
 		try{
 			return this.getMyVoiceChannelAsync().block();
 		}
@@ -344,7 +343,7 @@ public abstract class Middleware {
 		}
 		
 	}
-	protected final Mono<VoiceChannel> getMyVoiceChannelAsync() {
+	protected final Mono<AudioChannel> getMyVoiceChannelAsync() {
 		return this.getClient().getSelf()
 			.flatMap(self -> self.asMember(this.getGuildId()))
 			.flatMap(member -> member.getVoiceState())
@@ -604,7 +603,7 @@ public abstract class Middleware {
 	 * @param channel
 	 * @param audioProvider
 	 */
-	protected final void joinVoiceChannel(VoiceChannel channel, AudioProvider audioProvider) {
+	protected final void joinVoiceChannel(AudioChannel channel, AudioProvider audioProvider) {
 		if (channel == null) {
 			throw new NullPointerException("Cannot join null");
 		} else if (audioProvider == null) {
@@ -615,7 +614,7 @@ public abstract class Middleware {
 				QuickLogger.logWarn("Already connected to same channel '" + CHANNEL_NAME + "'!");
 			}
 			QuickLogger.logDebug("Trying to connect to voice channel '" + CHANNEL_NAME + "'");
-			/*this.voiceConnection = */channel.join(VoiceChannelJoinSpec.builder().provider(audioProvider).build()).log().block(Duration.ofSeconds(30l));
+			/*this.voiceConnection = */channel.join(t -> t.setProvider(audioProvider)).log().block(Duration.ofSeconds(30l));
 			//channel.sendConnectVoiceState(false, false).block(Duration.ofSeconds(30l));
 			QuickLogger.logDebug("Connected to voice channel '" + CHANNEL_NAME + "'");
 		}

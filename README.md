@@ -4,6 +4,9 @@ Auf der [Master-Branch](https://github.com/Maexm/Discord-Bot/tree/master) befind
 
 Auf der [Dev-Branch](https://github.com/Maexm/Discord-Bot/tree/dev) werden **neue Funktionen** entwickelt bzw. getestet. Eigene Anpassungen bitte auf dieser Branch erstellen!
 
+# AI-Nutzung
+Dieses Projekt wurde erstellt und maßgeblich während einer Zeit entwickelt, in der AI fürs Coden noch nicht existierte. Um die Individualität dieses Projekts zu bewahren (und damit ich das Coden nicht verlerne), bleibt dieses Projekt AI-freie Zone und 100% menschengemacht (ausgeschloßen sind externe Dependencies, da ich auf deren Implementierung keinen Einfluss habe).
+
 # Wie verwende ich diesen Bot?
 
 ## Voraussetzungen

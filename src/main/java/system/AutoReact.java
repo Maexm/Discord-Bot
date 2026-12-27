@@ -2,19 +2,19 @@ package system;
 
 import java.util.function.Predicate;
 
-import discord4j.core.object.reaction.ReactionEmoji;
+import discord4j.core.object.emoji.Emoji;
 
 public class AutoReact extends Middleware {
 	
-	private final ReactionEmoji[] emojis;
+	private final Emoji[] emojis;
 
-	public AutoReact(MiddlewareConfig config, Predicate<DecompiledMessage> mayAccept, ReactionEmoji[] emojis){
+	public AutoReact(MiddlewareConfig config, Predicate<DecompiledMessage> mayAccept, Emoji[] emojis){
 		super(config, true, mayAccept);
 		this.emojis = emojis;
 	}
 	
-	public AutoReact(MiddlewareConfig config, Predicate<DecompiledMessage> mayAccept, ReactionEmoji emoji) {
-		this(config, mayAccept, new ReactionEmoji[]{emoji});
+	public AutoReact(MiddlewareConfig config, Predicate<DecompiledMessage> mayAccept, Emoji emoji) {
+		this(config, mayAccept, new Emoji[]{emoji});
 	}
 
 	@Override
@@ -23,7 +23,7 @@ public class AutoReact extends Middleware {
 			return true;
 		}
 
-		for(ReactionEmoji emoji : this.emojis){
+		for(Emoji emoji : this.emojis){
 			try{
 				this.getMessage().getMessage().get().addReaction(emoji).block();
 			}

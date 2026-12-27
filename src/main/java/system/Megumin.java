@@ -23,6 +23,7 @@ import discord4j.core.object.entity.Guild;
 import discord4j.core.object.entity.Member;
 import discord4j.core.object.entity.Message;
 import discord4j.core.object.entity.Role;
+import discord4j.core.object.entity.channel.AudioChannel;
 import discord4j.core.object.entity.channel.GuildChannel;
 import discord4j.core.object.entity.channel.MessageChannel;
 import discord4j.core.object.entity.channel.VoiceChannel;
@@ -30,6 +31,7 @@ import discord4j.core.object.presence.ClientActivity;
 import discord4j.core.object.presence.ClientPresence;
 import discord4j.core.spec.EmbedCreateSpec;
 import discord4j.core.spec.InteractionFollowupCreateSpec;
+import discord4j.core.spec.MessageCreateFields;
 import discord4j.core.spec.MessageCreateSpec;
 import discord4j.core.spec.MessageEditSpec;
 import discord4j.rest.http.client.ClientException;
@@ -956,7 +958,7 @@ public class Megumin extends ResponseType {
 	protected void onVoiceStateEvent(VoiceStateUpdateEvent event) {
 		if(event.isJoinEvent() || event.isMoveEvent()){
 			final Guild eventGuild = event.getCurrent().getGuild().block();
-			final VoiceChannel voiceChannel = event.getCurrent().getChannel().block();
+			final AudioChannel voiceChannel = event.getCurrent().getChannel().block();
 			final Member joinedUser = event.getCurrent().getUser().flatMap(user -> user.asMember(eventGuild.getId())).block();
 			final int connectedAmount = voiceChannel.getVoiceStates().collectList().map(stateList -> stateList.size()).block();
 			
@@ -1205,7 +1207,7 @@ public class Megumin extends ResponseType {
 				try(InputStream fileStream = new FileInputStream(logFile)){
 					this.getMessageAuthorPrivateChannel()
 					.createMessage(MessageCreateSpec.builder()
-								.addFile("nohup.txt", fileStream)
+								.addFile(MessageCreateFields.File.of("nohup.txt", fileStream))
 								.content("Hier deine Logdatei!")
 								.build())
 								.block();

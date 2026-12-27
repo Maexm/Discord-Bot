@@ -18,12 +18,12 @@ import discord4j.core.event.domain.channel.TextChannelDeleteEvent;
 import discord4j.core.event.domain.channel.VoiceChannelDeleteEvent;
 import discord4j.core.event.domain.guild.MemberLeaveEvent;
 import discord4j.core.event.domain.role.RoleDeleteEvent;
+import discord4j.core.object.emoji.Emoji;
 import discord4j.core.object.entity.Guild;
 import discord4j.core.object.entity.Member;
 import discord4j.core.object.entity.Message;
 import discord4j.core.object.entity.Role;
 import discord4j.core.object.entity.channel.Channel.Type;
-import discord4j.core.object.reaction.ReactionEmoji;
 import discord4j.rest.util.Permission;
 import logging.QuickLogger;
 import musicBot.MusicWrapper;
@@ -83,7 +83,7 @@ public final class GuildHandler {
 					}
 					;
 					return false; // React if evalStr contains something from array, skip otherwise
-				}, new ReactionEmoji[] { ReactionEmoji.unicode("\u2764")/* , ReactionEmoji.unicode("\u1F386") */ }));
+				}, new Emoji[] { Emoji.unicode("\u2764")/* , ReactionEmoji.unicode("\u1F386") */ }));
 		this.middlewareBefore.add(new RoleFilter(this.middlewareConfig,
 				msg -> RuntimeVariables.isDebug()
 						&& msg.getContent().toLowerCase().startsWith(RuntimeVariables.getInstance().getCommandPrefix().toLowerCase()),

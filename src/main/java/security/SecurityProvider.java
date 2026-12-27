@@ -1,6 +1,7 @@
 package security;
 
 import java.util.List;
+import java.util.Optional;
 
 import discord4j.common.util.Snowflake;
 import discord4j.core.GatewayDiscordClient;
@@ -15,7 +16,7 @@ public class SecurityProvider {
 
 	public Snowflake specialRoleId;
 	private final Snowflake guildId;
-	private final Snowflake appOwnerId;
+	private final Optional<Snowflake> appOwnerId;
 	private final GatewayDiscordClient client;
 
 	public SecurityProvider(Snowflake specialRoleId, MiddlewareConfig guildConfig){
